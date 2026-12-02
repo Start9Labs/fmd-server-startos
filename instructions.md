@@ -2,7 +2,12 @@
 
 ## Documentation
 
-- [FMD Android documentation](https://fmd-foss.org/docs/fmd-android/*) — using the FMD app, locating your device, and setting up push
+- [FMD Android overview](https://fmd-foss.org/docs/fmd-android/overview/) — the commands the FMD app answers and how to send them
+- [Locating](https://fmd-foss.org/docs/fmd-android/locating/) — finding your device with the locate command
+- [Push](https://fmd-foss.org/docs/fmd-android/push/) — setting up push so commands from the server reach the app
+- [Location auto on/off](https://fmd-foss.org/docs/fmd-android/location-auto-on-off/) — letting the app turn Location Services on for a locate command
+- [Granting write access to secure settings](https://fmd-foss.org/docs/fmd-android/granting-secure-settings-access/) — the permission that auto on/off needs
+- [Security for FMD Android](https://fmd-foss.org/docs/fmd-android/security/) — the security considerations behind the app
 - [FMD FAQ](https://fmd-foss.org/docs/faq/*) — answers to common problems with background operation and permissions
 
 ## What you get on StartOS
