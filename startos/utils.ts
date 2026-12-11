@@ -9,7 +9,7 @@ export const ctlPath = '/opt/fmd-server-ctl'
 
 export function fmdMounts() {
   return sdk.Mounts.of().mountVolume({
-    volumeId: 'main',
+    volume: sdk.volumes.main,
     subpath: null,
     mountpoint: dataDir,
     readonly: false,

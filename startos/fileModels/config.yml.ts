@@ -1,4 +1,4 @@
-import { FileHelper, z } from '@start9labs/start-sdk'
+import { FileHelper, T, z } from '@start9labs/start-sdk'
 import { sdk } from '../sdk'
 import { dbDir, uiPort } from '../utils'
 
@@ -21,7 +21,20 @@ const shape = z.looseObject({
   LogLevel: z.string().catch('info'),
 })
 
-export const configYml = FileHelper.yaml(
+const file = FileHelper.yaml(
   { base: sdk.volumes.main, subpath: '/config.yml' },
   shape,
 )
+
+export const configYml: Pick<typeof file, 'read'> = file
+
+/** Preserves the existing configuration on a YAML parse error. */
+export function patchConfigYml(
+  effects: T.Effects,
+  patch: Partial<z.output<typeof shape>> = {},
+) {
+  return file.update(effects, (current) => ({
+    ...(current ?? shape.parse({})),
+    ...patch,
+  }))
+}
