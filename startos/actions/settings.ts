@@ -2,6 +2,7 @@ import {
   configYml,
   defaultMaxSavedLoc,
   defaultMaxSavedPic,
+  patchConfigYml,
 } from '../fileModels/config.yml'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
@@ -81,7 +82,7 @@ export const settings = sdk.Action.withInput(
 
   // the execution function
   async ({ effects, input }) => {
-    await configYml.merge(effects, {
+    await patchConfigYml(effects, {
       MaxSavedLoc: input.maxSavedLoc,
       MaxSavedPic: input.maxSavedPic,
       TileServerUrl: input.tileServerUrl ?? '',

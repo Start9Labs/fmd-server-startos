@@ -1,5 +1,5 @@
 import { utils } from '@start9labs/start-sdk'
-import { configYml } from '../fileModels/config.yml'
+import { configYml, patchConfigYml } from '../fileModels/config.yml'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 
@@ -30,7 +30,7 @@ export const registrationToken = sdk.Action.withoutInput(
       len: 32,
     })
 
-    await configYml.merge(effects, { RegistrationToken: token })
+    await patchConfigYml(effects, { RegistrationToken: token })
 
     return {
       version: '1',
